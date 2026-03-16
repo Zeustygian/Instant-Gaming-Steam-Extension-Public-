@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <style>
+    /* Base popup styling */
+body {
+  font-family: Arial, sans-serif;
+  width: 320px;
+  margin: 0;
+  background: #5b7fc0;
+  color: #333;
+}
+
+/* Main container */
+#popup-content {
+  background: linear-gradient(to bottom, #131c28, #2a475e, #5b7fc0);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Steam profile section */
+#steam-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#steam-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+}
+
+#steam-username {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Settings section */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Labels */
+.settings label {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Input field */
+#userid {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+#userid:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+/* Buttons */
+button {
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #10b981;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #059669;
+}
+
+/* Clear button (danger style) */
+#clear {
+  background: #ef4444;
+}
+
+#clear:hover {
+  background: #dc2626;
+}
+
+/* Server sync button */
+#serverSync {
+  background: #5b7fc0;
+}
+
+#serverSync:hover {
+  background: #4a6ea9;
+}
+
+/* Status message */
+#status {
+  font-size: 12px;
+  margin-top: 5px;
+  color: #555;
+}
+
+/* Not on site warning */
+#not-on-site {
+  text-align: center;
+  font-size: 13px;
+  padding: 15px;
+}
+
+#not-on-site a {
+  color: #e0e6f0;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#not-on-site a:hover {
+  text-decoration: underline;
+}
+
+#steam-profile {
+  display: flex;
+  align-items: center;   /* vertically aligns avatar and text */
+  gap: 10px;             /* space between avatar and username */
+  margin-bottom: 15px;
+}
+
+#steam-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid #3b4f63;
+  border: 2px solid #ffffff;
+}
+
+#steam-username {
+  font-weight: bold;
+  font-size: 18px;
+  color: #ffffff; /* light yellow to make username pop */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+.steam-user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-text {
+  font-size: 14px;
+  color: #e0e6f0;
+}
+
+
+.help-link {
+  font-size: 12px;
+  color: #4f46e5;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.help-link:hover {
+  text-decoration: underline;
+}
+
+.support {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  text-align: center;   /* centers text */
+}
+
+.profile_card {
+  background: #5b7fc0;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  padding: 12px 12px 1px 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.profile_card:hover {
+  background: #4a6ea9;      /* slightly brighter on hover */
+  cursor: pointer;
+}
+
+.settings_card {
+  background: #32475f;
+  color: #fff;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  padding: 12px 12px 1px 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.settings label,
+.settings p,
+.settings .status,
+.settings .help-link {
+  color: #e0e6f0; /* consistent light text */
+}
+
+#status {
+  color: #e0e6f0; /* matches other text, readable */
+}
+
+.support a {
+  color: #ff6600;       /* bright orange */
+  text-decoration: none; /* optional: remove underline */
+  font-weight: bold;     /* optional: make it stand out */
+}
+
+.support a:hover {
+  text-decoration: underline; /* subtle hover effect */
+}
+
+  </style>
+</head>
+
+<body>
+  
+  <div id="popup-content">
+    <div class="profile_card">
+      <div id="steam-profile">
+        <img id="steam-avatar" src="" alt="Steam Avatar">
+
+        <div class="steam-user-text">
+          <span class="welcome-text">Welcome</span>
+          <span id="steam-username"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings_card">
+      <div class="settings">
+        <label>Steam UserID (SteamID64)</label>
+        <input id="userid" type="text" placeholder="Enter your SteamID">
+        <a class="help-link" href="https://help.steampowered.com/en/faqs/view/2816-BE67-5B69-0FEC" target="_blank">
+          How to find my SteamID?
+        </a>
+        <button id="save">Save</button>
+        <button id="clear">Log out</button>
+        <button id="serverSync">Manual Sync</button>
+        <div id="status"></div>
+
+        <p class="support">
+          Support dev for free when buying games:<br>
+          <a href="https://www.instant-gaming.com/?igr=GwynbleiddTheStygian" target="_blank">
+          My Instant Gaming Affiliation link
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="not-on-site" style="display: none;">
+    <a href="https://www.instant-gaming.com/" target="_blank">Open Instant Gaming to use this extension !</a>
+  </div>
+
+  <script src="popup.js"></script>
+
+</body>
